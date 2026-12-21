@@ -65,6 +65,9 @@
   <form class="flex flex-col sm:flex-row" action="{{ action }}" method="post" target="_blank">
     <div><label for="email-input"><span class="sr-only">Email address</span>
       <input autocomplete="email" class="focus:ring-primary-600 w-72 rounded-md px-4 focus:border-transparent focus:outline-none focus:ring-2 dark:bg-black" id="email-input" placeholder="Enter your email" required type="email" name="EMAIL"></label></div>
+    {#- Mailchimp's bot trap: real people leave this hidden field empty; name = b_<u>_<id> from the action URL #}
+    {%- set q = action | split(pat="?") | last %}{% set u = q | split(pat="u=") | last | split(pat="&") | first %}{% set lid = q | split(pat="id=") | last | split(pat="&") | first %}
+    <div style="position: absolute; left: -5000px;" aria-hidden="true"><input type="text" name="b_{{ u }}_{{ lid }}" tabindex="-1" value=""></div>
     <div class="mt-2 flex w-full rounded-md shadow-sm sm:mt-0 sm:ml-3">
       <button class="bg-primary-500 w-full rounded-md py-2 px-4 font-medium text-white sm:py-0 hover:bg-primary-700 dark:hover:bg-primary-400 focus:ring-primary-600 focus:outline-none focus:ring-2 focus:ring-offset-2 dark:ring-offset-black" type="submit">Sign up</button>
     </div>

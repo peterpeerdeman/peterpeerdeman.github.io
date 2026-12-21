@@ -32,6 +32,8 @@ linkedin = "https://www.linkedin.com/in/peterpeerdeman"
 twitter = "https://twitter.com/peterpeerdeman"
 social_banner = "/static/images/twitter-card.jpg"
 google_analytics_id = "G-R62H3HSKNQ"
+# Mailchimp embed form (audience "hashbang", from http://eepurl.com/iN23PE); empty = no signup form
+mailchimp_action = "https://peterpeerdeman.us22.list-manage.com/subscribe/post?u=494abf75869e64f0c39716246&id=60153a15f6"
 site_repo = "https://github.com/peterpeerdeman/hashbang.nl"
 
 [extra.giscus]
