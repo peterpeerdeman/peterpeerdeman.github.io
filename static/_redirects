@@ -1,0 +1,3 @@
+# Page 1 of a listing is the listing itself (Zola writes a JS redirect page there, which the CSP blocks)
+/blog/page/1          /blog/          301!
+/tags/:tag/page/1     /tags/:tag/     301!

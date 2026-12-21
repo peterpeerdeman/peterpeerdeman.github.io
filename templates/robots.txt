@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+
+Host: {{ config.base_url }}
+Sitemap: {{ get_url(path="sitemap.xml") }}
