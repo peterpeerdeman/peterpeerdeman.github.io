@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en-us" class="__variable_886bc9 __variable_c9eab8 scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ config.title }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ config.description }}{% endblock %}">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="{{ current_url | safe }}">
+  <meta property="og:title" content="{% block og_title %}{{ config.title }}{% endblock %}">
+  <meta property="og:url" content="{{ current_url | safe }}">
+  <meta property="og:site_name" content="{{ config.title }}">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="{{ config.base_url }}{% block og_image %}{{ config.extra.social_banner }}{% endblock %}">
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  {% block head_extra %}{% endblock %}
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="{{ get_url(path='css/site.css', cachebust=true) | replace(from=config.base_url, to='') }}">
+  <link rel="apple-touch-icon" sizes="76x76" href="/static/favicons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/favicons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/static/favicons/favicon-16x16.png">
+  <link rel="manifest" href="/static/favicons/site.webmanifest">
+  <link rel="mask-icon" href="/static/favicons/safari-pinned-tab.svg" color="#5bbad5">
+  <meta name="msapplication-TileColor" content="#000000">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000">
+  <link rel="alternate" type="application/rss+xml" href="{{ get_url(path='feed.xml') }}">
+  <script src="{{ get_url(path='js/theme.js', cachebust=true) | replace(from=config.base_url, to='') }}"></script>
+  {%- if config.extra.google_analytics_id %}
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ config.extra.google_analytics_id }}"></script>
+  <script src="{{ get_url(path='js/gtag.js', cachebust=true) | replace(from=config.base_url, to='') }}" data-id="{{ config.extra.google_analytics_id }}"></script>
+  {%- endif %}
+</head>
+<body class="bg-white pl-[calc(100vw-100%)] text-black antialiased dark:bg-gray-950 dark:text-white">
+<section class="mx-auto max-w-3xl px-4 sm:px-6 xl:max-w-5xl xl:px-0">
+  {% include "partials/header.html" %}
+  <main class="mb-auto">{% block content %}{% endblock %}</main>
+  {% include "partials/footer.html" %}
+</section>
+</body>
+</html>

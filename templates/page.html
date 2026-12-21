@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} | {{ config.title }}{% endblock %}
+{% block description %}{{ page.description or (page.content | striptags | truncate(length=160)) }}{% endblock %}
+{% block og_title %}{{ page.title }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_image %}{{ page.extra?.images?[0] or config.extra.social_banner }}{% endblock %}
+{% block head_extra %}
+  <meta property="article:published_time" content="{{ page.date }}T00:00:00.000Z">
+  <meta property="article:author" content="{{ config.extra.author }}">
+{% endblock %}
+{% block content %}
+{%- set legacy_path = page.path | trim_end(pat="/") | trim_start(pat="/") %}
+<section class="mx-auto max-w-3xl px-4 sm:px-6 xl:max-w-5xl xl:px-0">
+<article>
+  <div class="xl:divide-y xl:divide-gray-200 xl:dark:divide-gray-700">
+    <header class="pt-6 xl:pb-6">
+      <div class="space-y-1 text-center">
+        <dl class="space-y-10"><div>
+          <dt class="sr-only">Published on</dt>
+          <dd class="text-base leading-6 font-medium text-gray-500 dark:text-gray-400"><time datetime="{{ page.date }}T00:00:00.000Z">{{ page.date | date(format="%A, %B %-d, %Y") }}</time></dd>
+        </div></dl>
+        <div><h1 class="text-3xl leading-9 font-extrabold tracking-tight text-gray-900 sm:text-4xl sm:leading-10 md:text-5xl md:leading-14 dark:text-gray-100">{{ page.title }}</h1></div>
+      </div>
+    </header>
+    <div class="grid-rows-[auto_1fr] divide-y divide-gray-200 pb-8 xl:grid xl:grid-cols-4 xl:gap-x-6 xl:divide-y-0 dark:divide-gray-700">
+      <dl class="pt-6 pb-10 xl:border-b xl:border-gray-200 xl:pt-11 xl:dark:border-gray-700">
+        <dt class="sr-only">Authors</dt>
+        <dd><ul class="flex flex-wrap justify-center gap-4 sm:space-x-12 xl:block xl:space-y-8 xl:space-x-0">
+          <li class="flex items-center space-x-2">
+            <img alt="avatar" loading="lazy" width="38" height="38" class="h-10 w-10 rounded-full" src="/static/images/avatar.jpg">
+            <dl class="text-sm leading-5 font-medium whitespace-nowrap">
+              <dt class="sr-only">Name</dt><dd class="text-gray-900 dark:text-gray-100">{{ config.extra.author }}</dd>
+              <dt class="sr-only">Twitter</dt><dd><a class="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400" target="_blank" rel="noopener noreferrer" href="{{ config.extra.twitter }}">@{{ config.extra.twitter | split(pat="/") | last }}</a></dd>
+            </dl>
+          </li>
+        </ul></dd>
+      </dl>
+      <div class="divide-y divide-gray-200 xl:col-span-3 xl:row-span-2 xl:pb-0 dark:divide-gray-700">
+        <div class="prose dark:prose-invert max-w-none pt-10 pb-8">{{ page.content | safe }}</div>
+        <div class="pt-6 pb-6 text-sm text-gray-700 dark:text-gray-300">
+          <a class="break-words" target="_blank" rel="nofollow" href="https://mobile.twitter.com/search?q={{ page.permalink | trim_end(pat='/') | urlencode_strict }}">Discuss on X</a> •
+          <a class="break-words" target="_blank" rel="noopener noreferrer" href="{{ config.extra.site_repo }}/blob/main/content/{{ page.relative_path | safe }}">View on GitHub</a>
+        </div>
+        <div class="pt-6 pb-6 text-center text-gray-700 dark:text-gray-300" id="comment">
+          {# giscus: "specific" mapping on the old Next.js pathname, so existing discussions stay attached #}
+          <script src="https://giscus.app/client.js" data-repo="{{ config.extra.giscus.repo }}" data-repo-id="{{ config.extra.giscus.repo_id }}"
+            data-category="{{ config.extra.giscus.category }}" data-category-id="{{ config.extra.giscus.category_id }}"
+            data-mapping="specific" data-term="{{ legacy_path }}" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0"
+            data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script>
+        </div>
+      </div>
+      <footer>
+        <div class="divide-gray-200 text-sm leading-5 font-medium xl:col-start-1 xl:row-start-2 xl:divide-y dark:divide-gray-700">
+          {%- if page.taxonomies?.tags %}
+          <div class="py-4 xl:py-8">
+            <h2 class="text-xs tracking-wide text-gray-500 uppercase dark:text-gray-400">Tags</h2>
+            {{ <tags page={page} /> }}
+          </div>
+          {%- endif %}
+          <div class="flex justify-between py-4 xl:block xl:space-y-8 xl:py-8">
+            {%- if page.lower %}
+            <div><h2 class="text-xs tracking-wide text-gray-500 uppercase dark:text-gray-400">Previous Article</h2>
+              <div class="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"><a class="break-words" href="{{ page.lower.permalink | safe }}">{{ page.lower.title }}</a></div></div>
+            {%- endif %}
+            {%- if page.higher %}
+            <div class="xl:pt-8"><h2 class="text-xs tracking-wide text-gray-500 uppercase dark:text-gray-400">Next Article</h2>
+              <div class="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"><a class="break-words" href="{{ page.higher.permalink | safe }}">{{ page.higher.title }}</a></div></div>
+            {%- endif %}
+          </div>
+        </div>
+        <div class="pt-4 xl:pt-8">
+          <a class="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400" aria-label="Back to the blog" href="/blog/">← Back to the blog</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+</article>
+</section>
+{{ <newsletter action={config.extra?.mailchimp_action or ""} /> }}
+{% endblock %}

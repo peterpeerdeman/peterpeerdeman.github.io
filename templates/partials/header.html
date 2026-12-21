@@ -1,0 +1,28 @@
+{%- set nav = [["/blog/", "Blog"], ["/tags/", "Tags"], ["/projects/", "Projects"], ["/about/", "About"]] %}
+<header class="flex items-center w-full bg-white dark:bg-gray-950 justify-between py-10">
+  <a class="break-words" aria-label="{{ config.title }}" href="/">
+    <div class="flex items-center justify-between">
+      <div class="mr-3">{% include "icons/logo.html" %}</div>
+      <div class="hidden h-6 text-2xl font-semibold sm:block">{{ config.title }}</div>
+    </div>
+  </a>
+  <div class="flex items-center space-x-4 leading-5 sm:-mr-6 sm:space-x-6">
+    <div class="no-scrollbar hidden max-w-40 items-center gap-x-4 overflow-x-auto sm:flex md:max-w-72 lg:max-w-96">
+      {%- for item in nav %}
+      <a class="hover:text-primary-500 dark:hover:text-primary-400 m-1 font-medium text-gray-900 dark:text-gray-100" href="{{ item[0] }}">{{ item[1] }}</a>
+      {%- endfor %}
+    </div>
+    <div class="flex items-center">
+      <button aria-label="Theme switcher" type="button" id="theme-toggle" class="hover:text-primary-500 dark:hover:text-primary-400">
+        {% include "icons/sun.html" %}{% include "icons/moon.html" %}
+      </button>
+    </div>
+    <button aria-label="Toggle Menu" class="sm:hidden" id="menu-toggle" type="button">{% include "icons/menu.html" %}</button>
+  </div>
+  <nav id="mobile-menu" hidden class="fixed inset-0 z-60 bg-white/95 pt-24 pl-12 dark:bg-gray-950/98">
+    <button aria-label="Close Menu" id="menu-close" type="button" class="absolute top-10 right-8 text-3xl text-gray-900 dark:text-gray-100">×</button>
+    {%- for item in [["/", "Home"], ["/blog/", "Blog"], ["/tags/", "Tags"], ["/projects/", "Projects"], ["/about/", "About"]] %}
+    <a class="hover:text-primary-500 dark:hover:text-primary-400 mb-4 block py-2 pr-4 text-2xl font-bold tracking-widest text-gray-900 outline outline-0 dark:text-gray-100" href="{{ item[0] }}">{{ item[1] }}</a>
+    {%- endfor %}
+  </nav>
+</header>

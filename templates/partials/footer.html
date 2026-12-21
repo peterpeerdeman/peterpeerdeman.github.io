@@ -1,0 +1,12 @@
+<footer>
+  <div class="mt-16 flex flex-col items-center">
+    <div class="mb-3 flex space-x-4">{% include "partials/social.html" %}</div>
+    <div class="mb-2 flex space-x-2 text-sm text-gray-500 dark:text-gray-400">
+      <div>{{ config.extra.author }}</div><div> • </div><div>© {{ now() | date(format="%Y") }}</div><div> • </div>
+      <a class="break-words" href="/">{{ config.title }}</a>
+    </div>
+    <div class="mb-8 text-sm text-gray-500 dark:text-gray-400">
+      Design based on the <a class="break-words" target="_blank" rel="noopener noreferrer" href="https://github.com/timlrx/tailwind-nextjs-starter-blog">Tailwind Nextjs Theme</a>, built with <a class="break-words" target="_blank" rel="noopener noreferrer" href="https://www.getzola.org">Zola</a>
+    </div>
+  </div>
+</footer>

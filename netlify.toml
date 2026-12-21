@@ -1,0 +1,34 @@
+# hashbang.nl on Netlify: static Zola build, no functions.
+[build]
+  # $URL is the site's primary URL: https://<name>.netlify.app now, https://hashbang.nl once that is the
+  # primary domain. Keep it hashbang.nl (not www): feed GUIDs and canonical URLs are built from it.
+  command = 'zola build --base-url "$URL"'
+  publish = "public"
+
+# Deploy previews (PRs) and branch deploys get their own URL, so links and assets stay on the preview
+[context.deploy-preview]
+  command = 'zola build --base-url "$DEPLOY_PRIME_URL"'
+[context.branch-deploy]
+  command = 'zola build --base-url "$DEPLOY_PRIME_URL"'
+
+[build.environment]
+  # Netlify installs this Zola release itself; keep in sync with the README
+  ZOLA_VERSION = "0.23.6"
+
+# Security headers (were in next.config.js). Without Next.js, script-src needs no 'unsafe-eval' / 'unsafe-inline';
+# style-src keeps 'unsafe-inline' for the inline colours of highlighted code blocks.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' *.googletagmanager.com giscus.app *.giscus.app; style-src 'self' 'unsafe-inline' giscus.app; img-src * blob: data:; media-src 'self' *.s3.amazonaws.com; connect-src *; font-src 'self'; frame-src player.vimeo.com www.youtube.com giscus.app *.giscus.app;"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    X-DNS-Prefetch-Control = "on"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

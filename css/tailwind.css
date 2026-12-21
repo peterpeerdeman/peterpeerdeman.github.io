@@ -1,7 +1,10 @@
-@import 'tailwindcss';
+@import 'tailwindcss' source(none);
+@import './fonts.css';
 @plugin "@tailwindcss/forms";
 @plugin '@tailwindcss/typography';
-@source '../node_modules/pliny';
+@source '../templates';
+@source '../content';
+@source '../static/js';
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* Core theme configuration */
@@ -174,7 +177,7 @@ input:-webkit-autofill:focus {
   padding-right: 4px;
 }
 
-.content-header:hover .content-header-link,
+:is(h1, h2, h3, h4, h5, h6):hover .content-header-link,
 .content-header-link:hover {
   opacity: 1;
 }
