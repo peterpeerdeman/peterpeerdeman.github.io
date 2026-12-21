@@ -1,7 +1,15 @@
 # hashbang.nl on Netlify: static Zola build, no functions.
 [build]
-  command = "zola build"
+  # $URL is the site's primary URL: https://<name>.netlify.app now, https://hashbang.nl once that is the
+  # primary domain. Keep it hashbang.nl (not www): feed GUIDs and canonical URLs are built from it.
+  command = 'zola build --base-url "$URL"'
   publish = "public"
+
+# Deploy previews (PRs) and branch deploys get their own URL, so links and assets stay on the preview
+[context.deploy-preview]
+  command = 'zola build --base-url "$DEPLOY_PRIME_URL"'
+[context.branch-deploy]
+  command = 'zola build --base-url "$DEPLOY_PRIME_URL"'
 
 [build.environment]
   # Netlify installs this Zola release itself; keep in sync with the README

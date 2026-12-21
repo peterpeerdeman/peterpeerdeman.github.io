@@ -87,9 +87,8 @@ _drafts/, _archive/  Not built
 
 ## URLs, feeds and comments
 
-- Posts are at `/blog/<slug>/`. The Next.js site served them without the trailing slash. Old links keep
-  have to keep working on Netlify (served or 301'd to the slash version), and every page has a canonical
-  URL with the slash.
+- Posts are at `/blog/<slug>/`. The Next.js site served them without the trailing slash; Netlify 301s
+  those old URLs to the slash version, and every page has a canonical URL with the slash.
 - `feed.xml` and `/tags/<tag>/feed.xml`: item GUIDs are still the slashless URL, so feed readers didn't
   see the posts as new after the migration. Keep it that way (`templates/feed.xml`).
 - giscus comments use `mapping: specific` with the old pathname (`blog/<slug>`) as the term, so the
@@ -97,7 +96,9 @@ _drafts/, _archive/  Not built
 
 ## Deployment
 
-Netlify builds every push to `main` (`zola build`, see `netlify.toml`); pull requests get a deploy preview.
+Netlify builds every push to `main` (see `netlify.toml`); pull requests get a deploy preview. Netlify passes
+the URL of each deploy as `--base-url`, so previews link to themselves; `config.toml`'s `base_url` is only the
+default for local builds. Asset URLs (CSS/JS) are root-relative.
 There are no functions, no environment variables and no secrets.
 
 ## License

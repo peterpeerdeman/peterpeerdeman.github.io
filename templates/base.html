@@ -15,7 +15,7 @@
   <meta property="og:type" content="{% block og_type %}website{% endblock %}">
   {% block head_extra %}{% endblock %}
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="{{ get_url(path='css/site.css', cachebust=true) }}">
+  <link rel="stylesheet" href="{{ get_url(path='css/site.css', cachebust=true) | replace(from=config.base_url, to='') }}">
   <link rel="apple-touch-icon" sizes="76x76" href="/static/favicons/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/static/favicons/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/static/favicons/favicon-16x16.png">
@@ -25,10 +25,10 @@
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000">
   <link rel="alternate" type="application/rss+xml" href="{{ get_url(path='feed.xml') }}">
-  <script src="{{ get_url(path='js/theme.js', cachebust=true) }}"></script>
+  <script src="{{ get_url(path='js/theme.js', cachebust=true) | replace(from=config.base_url, to='') }}"></script>
   {%- if config.extra.google_analytics_id %}
   <script async src="https://www.googletagmanager.com/gtag/js?id={{ config.extra.google_analytics_id }}"></script>
-  <script src="{{ get_url(path='js/gtag.js', cachebust=true) }}" data-id="{{ config.extra.google_analytics_id }}"></script>
+  <script src="{{ get_url(path='js/gtag.js', cachebust=true) | replace(from=config.base_url, to='') }}" data-id="{{ config.extra.google_analytics_id }}"></script>
   {%- endif %}
 </head>
 <body class="bg-white pl-[calc(100vw-100%)] text-black antialiased dark:bg-gray-950 dark:text-white">
