@@ -9,7 +9,7 @@ The SD card in the Raspberry Pi that was running a bunch of docker containers ga
 
 ## 1) SD cards are consumables and they wear out
 
-Servers write constantly. A timeseries database is, by definition, a thing that writes small amounts of data forever. Every [logger](./using-influxdb-grafana-and-nodejs-datalogger-to-visualise-solar-panel-data.mdx) service polling every minute, every write-ahead log flush, all of it lands on a card that was originally designed to hold holiday photos in a camera. Apparently flash storage actually wears out. The fix was clear: put the operating system and the data on an external SSD and use the SD only when installing the system.
+Servers write constantly. A timeseries database is, by definition, a thing that writes small amounts of data forever. Every [logger](./using-influxdb-grafana-and-nodejs-datalogger-to-visualise-solar-panel-data) service polling every minute, every write-ahead log flush, all of it lands on a card that was originally designed to hold holiday photos in a camera. Apparently flash storage actually wears out. The fix was clear: put the operating system and the data on an external SSD and use the SD only when installing the system.
 
 ## 2) "I have a backup" and "I can restore" are different stories
 
