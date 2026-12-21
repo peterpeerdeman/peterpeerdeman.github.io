@@ -21,7 +21,7 @@ By Sidde heeft gebruik gemaakt van Augmented Reality in hun gebruikerservaring. 
 
 ### Datascience
 
-In jouw sales historie van de afgelopen jaren gaan allerlei verborgen patronen schuil. Natuurlijk voel je als ondernemer een aantal van deze trends wel aan, in de zomer draai je bijvoorbeeld betere omzet dan in de winter. Maar de langere termijn projecties, of keerpunten van trends zijn juist met data-analyse goed aan te tonen. Je kunt op die manier ook meten wat het effect is van je marketing campagne of veranderingen aan je website. Op die manier krijg je inzicht in je data en doelgroep en kan je voorspellingen doen waardoor je betere voorbereidingen kunt treffen voor de komende kwartalen. [Lees hier een voorbeeld van de parkeerdata analyse bij de Gemeente Amsterdam](../2020-03-23-waarom-ook-jij-moet-beginnen-met-big-data.md).
+In jouw sales historie van de afgelopen jaren gaan allerlei verborgen patronen schuil. Natuurlijk voel je als ondernemer een aantal van deze trends wel aan, in de zomer draai je bijvoorbeeld betere omzet dan in de winter. Maar de langere termijn projecties, of keerpunten van trends zijn juist met data-analyse goed aan te tonen. Je kunt op die manier ook meten wat het effect is van je marketing campagne of veranderingen aan je website. Op die manier krijg je inzicht in je data en doelgroep en kan je voorspellingen doen waardoor je betere voorbereidingen kunt treffen voor de komende kwartalen. [Lees hier een voorbeeld van de parkeerdata analyse bij de Gemeente Amsterdam](@/blog/waarom-ook-jij-moet-beginnen-met-big-data.md).
 
 ### Conversie optimalisatie
 

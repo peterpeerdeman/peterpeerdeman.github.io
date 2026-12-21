@@ -291,4 +291,4 @@ Externally the events are submitted to a message bus, such as [RabbitMQ](https:/
 
 ### Scaling meteor -> modulus.io, compose.io and wercker
 
-In our deployment setup we use [modulus.io](modulus.io) as an auto scaling application server, [compose.io](compose.io) as scalable MongoDB host and [wercker.com](wercker.com) as a continuous delivery platform to run unit tests and automatically deploy builds to acceptance environments.
+In our deployment setup we use [modulus.io](https://modulus.io) as an auto scaling application server, [compose.io](https://compose.io) as scalable MongoDB host and [wercker.com](https://wercker.com) as a continuous delivery platform to run unit tests and automatically deploy builds to acceptance environments.

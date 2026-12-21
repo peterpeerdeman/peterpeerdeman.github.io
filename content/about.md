@@ -85,5 +85,5 @@ At Bundlin I was responsible for all technical design, engineering, quality assu
 - **BTW**: NL856425473B01
 - **IBAN**: NL35 INGB 0007 3653 76
 - **BIC**: INGBNL2A
-- [Terms and Conditions](./terms)
-- [Privacy Statement](./privacy)
+- [Terms and Conditions](@/terms.md)
+- [Privacy Statement](@/privacy.md)
