@@ -64,7 +64,7 @@ Then, install the deployment into the new namespace with `helm install influxdb 
 
 Next up, we want to feed influx with some metrics. Again, we use [the official telegraf daemonset helm charts](https://github.com/influxdata/helm-charts/tree/master/charts/telegraf-ds). An interesting note here is that instead of configuring a pod, this chart configures a "daemonset", because we want to have separate pods running on each of the nodes to collect individual metrics.
 
-Since we named our influxdb deployment "influxdb" we don't even need to modify the url telegraf posts to by default: "http://influxdb.monitoring.svc:8086". We've got two minor modifications: 1. omitting the `-alpine` from the image tag, as the alpine images are not built for our raspberry pi arm64 architectures and 2. clearing the `docker_endpoint` variable, since telegraf cannot access the docker endpoint on the nodes directly. Copy the values.yaml file from the telegraf-ds helm repo, Change the image.repo variable so it looks like this snippet: 
+Since we named our influxdb deployment "influxdb" we don't even need to modify the url telegraf posts to by default: "http://influxdb.monitoring.svc:8086". We've got two minor modifications: 1. omitting the `-alpine` from the image tag, as the alpine images are not built for our raspberry pi arm64 architectures and 2. clearing the `docker_endpoint` variable, since telegraf cannot access the docker endpoint on the nodes directly. Copy the [values.yaml](https://github.com/influxdata/helm-charts/blob/master/charts/telegraf-ds/values.yaml) file from the telegraf-ds helm repo, Change the image.repo variable so it looks like this snippet: 
 ```
 ## Default values.yaml for Telegraf
 ## This is a YAML-formatted file.

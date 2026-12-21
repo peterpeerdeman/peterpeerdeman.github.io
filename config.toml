@@ -32,10 +32,10 @@ linkedin = "https://www.linkedin.com/in/peterpeerdeman"
 twitter = "https://twitter.com/peterpeerdeman"
 social_banner = "/static/images/twitter-card.jpg"
 google_analytics_id = "G-R62H3HSKNQ"
-site_repo = "https://github.com/peterpeerdeman/peterpeerdeman.github.io"
+site_repo = "https://github.com/peterpeerdeman/hashbang.nl"
 
 [extra.giscus]
-repo = "peterpeerdeman/peterpeerdeman.github.io"
+repo = "peterpeerdeman/hashbang.nl"
 repo_id = "MDEwOlJlcG9zaXRvcnkxNjI2NDI1OA=="
 category = "Q&A"
 category_id = "DIC_kwDOAPgsQs4CiiiI"

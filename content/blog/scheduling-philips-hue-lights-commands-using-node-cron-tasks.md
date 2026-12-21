@@ -13,7 +13,7 @@ extra:
 
 After getting my first smart [Philips Hue color ambiance starter kit](http://www2.meethue.com/nl-nl/productdetail/philips-hue-white-and-color-ambiance-starter-kit-a19) as a present from the [LifelyNL team](https://instagram.com/LifelyNL) I immediately started integrating the set into my home automation system.
 
-First off, the bridge had to be integrated into my `raspapi` node application, to be able to access the API functionality from anywhere I have access to my home automation API. I used the node-hue-api npm module to easily configure my home bridge and send commands to the Hue lights. I created the following express routes that expose some of the features through a nice rest api (the rest of the code can be found on [github](https://github.com/peterpeerdeman/raspapi/blob/master/routes/lights/index.js))
+First off, the bridge had to be integrated into my `raspapi` node application, to be able to access the API functionality from anywhere I have access to my home automation API. I used the [node-hue-api](https://www.npmjs.com/package/node-hue-api) npm module to easily configure my home bridge and send commands to the Hue lights. I created the following express routes that expose some of the features through a nice rest api (the rest of the code can be found on [github](https://github.com/peterpeerdeman/raspapi/blob/master/routes/lights/index.js))
 
 ```javascript
 var express = require('express');

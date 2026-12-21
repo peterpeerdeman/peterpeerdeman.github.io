@@ -21,7 +21,7 @@ These early experiments never really worked out very well. In the age of the iPh
 
 ## Frameworks
 
-In the start of the application development, we've given ionic a shot. The platform was actually quite decent, and delivered some smooth performance in scrolling lists but we soon found out that overwriting all the skins in ionic to match the custom design of our app was too much of a hassle. We switched away from ionic to our own custom responsive styles which gave us a lot of freedom in styling the application just how it was originally designed, instead of changing the design to fit the underlying technology.
+In the start of the application development, we've given [ionic](https://ionicframework.com) a shot. The platform was actually quite decent, and delivered some smooth performance in scrolling lists but we soon found out that overwriting all the skins in ionic to match the custom design of our app was too much of a hassle. We switched away from ionic to our own custom responsive styles which gave us a lot of freedom in styling the application just how it was originally designed, instead of changing the design to fit the underlying technology.
 
 For the Javascript framework we have chosen for angular, which was our go-to framework for web applications. To this day I still think this is a perfectly suitable framework for hybrid apps, mainly because of the ability to separate the application into a structured set of components that encourage reuse of injectable services.
 
@@ -35,7 +35,7 @@ Over the years, the available plug-ins have gotten a lot better. Especially at t
 
 Android web view performance was also a topic high on the issue list. The diversity of the android ecosystem is still quite big, as there are a lot of cheaper, low powered devices around running up to date versions of the android operating system. We have found that supporting only android 4.1+ devices was a safe cutoff point to avoid having users being stuck in the application simply because the CPU can't catch up to the web application.
 
-A big sigh of relief was given by the arrival of the crosswalk plug-in. This plug-in switches out the android native web view for a chromium web view, effectively allowing you to target one single web browser version instead of coping with the plethora of available android web views. In addition, the chromium web view performed a lot better than the stock android web view in a lot of cases, so this solved a lot of issues on the android part.
+A big sigh of relief was given by the arrival of the [crosswalk](https://github.com/crosswalk-project/cordova-plugin-crosswalk-webview) plug-in. This plug-in switches out the android native web view for a chromium web view, effectively allowing you to target one single web browser version instead of coping with the plethora of available android web views. In addition, the chromium web view performed a lot better than the stock android web view in a lot of cases, so this solved a lot of issues on the android part.
 
 ## Quality assurance
 
