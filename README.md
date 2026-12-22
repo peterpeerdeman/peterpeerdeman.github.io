@@ -49,7 +49,8 @@ extra:
 Body copy starts here.
 ```
 
-- **`draft: true`** keeps a post out of the build (`zola serve --drafts` shows it).
+- **`draft: true`** keeps a post out of the production build. `zola serve --drafts` shows it locally, and PR deploy
+  previews on Netlify build with `--drafts`, so a draft can be reviewed there before it's published.
 - **Images** live in `static/assets/images/`, named by post date, and are referenced as `/assets/images/...`.
 - **Cross-links** use Zola's internal links, which are checked at build time:
   `[the wifi stick mod](@/blog/growatt-wifi-stick-modification-to-make-uart-work-with-esp-home.md)`.
