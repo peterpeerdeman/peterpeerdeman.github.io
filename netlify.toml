@@ -5,9 +5,10 @@
   command = "zola build"
   publish = "public"
 
-# Deploy previews (PRs) and branch deploys get their own URL, so links and assets stay on the preview
+# Deploy previews (PRs) and branch deploys get their own URL, so links and assets stay on the preview.
+# Previews also build draft posts (draft: true), so drafts can be reviewed there; production never does.
 [context.deploy-preview]
-  command = 'zola build --base-url "$DEPLOY_PRIME_URL"'
+  command = 'zola build --drafts --base-url "$DEPLOY_PRIME_URL"'
 [context.branch-deploy]
   command = 'zola build --base-url "$DEPLOY_PRIME_URL"'
 
