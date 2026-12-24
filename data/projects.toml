@@ -12,7 +12,7 @@ href = "https://lifely.nl"
 
 [[projects]]
 title = "Snoffeecob"
-description = "A coffeeblog dedicated to my journey into the world of specialty coffee, and the different methods of brewing espresso and pourover, written with NodeJS & Gatsby"
+description = "A coffeeblog dedicated to my journey into the world of specialty coffee, and the different methods of brewing espresso and pourover, written with NodeJS and later Rust"
 imgSrc = "/static/images/snoffeecob.png"
 href = "https://snoffeecob.com"
 
